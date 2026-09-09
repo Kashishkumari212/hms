@@ -146,7 +146,9 @@ public class PatientServlet extends HttpServlet {
     private void showList(HttpServletRequest req, HttpServletResponse resp, String error)
             throws ServletException, IOException {
         try {
-            req.setAttribute("patients", new PatientDAO().findAll());
+            String search = req.getParameter("search");
+            req.setAttribute("search", search);
+            req.setAttribute("patients", new PatientDAO().findBySearch(search));
         } catch (Exception e) {
             req.setAttribute("patients", java.util.Collections.emptyList());
             if (error == null) {

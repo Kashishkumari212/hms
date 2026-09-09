@@ -21,6 +21,19 @@
     <div class="alert alert-success"><c:out value="${param.success}"/></div>
 </c:if>
 
+<form class="row g-2 mb-3" method="get" action="<c:url value='/patients'/>">
+    <div class="col-md-6">
+        <input class="form-control" type="search" name="search" placeholder="Search by patient name or phone..."
+               value="<c:out value='${search}'/>">
+    </div>
+    <div class="col-md-auto">
+        <button class="btn btn-outline-primary" type="submit"><i class="bi bi-search me-1"></i>Search</button>
+        <c:if test="${not empty search}">
+            <a class="btn btn-outline-secondary" href="<c:url value='/patients'/>">Clear</a>
+        </c:if>
+    </div>
+</form>
+
 <div class="card shadow-sm">
     <div class="table-responsive">
         <table class="table table-hover mb-0 align-middle">

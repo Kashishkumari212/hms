@@ -43,6 +43,27 @@ public class PatientDAO {
         return list;
     }
 
+    /** Patients whose name or phone contains the text (blank text = all patients). */
+    public List<Patient> findBySearch(String search) throws SQLException {
+        if (search == null || search.isBlank()) {
+            return findAll();
+        }
+        List<Patient> list = new ArrayList<>();
+        String sql = "SELECT * FROM patients WHERE name LIKE ? OR phone LIKE ? ORDER BY name";
+        String pattern = "%" + search.trim() + "%";
+        try (Connection c = DBConnection.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, pattern);
+            ps.setString(2, pattern);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    list.add(map(rs));
+                }
+            }
+        }
+        return list;
+    }
+
     public Patient findById(int id) throws SQLException {
         String sql = "SELECT * FROM patients WHERE id = ?";
         try (Connection c = DBConnection.getConnection();
