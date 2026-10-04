@@ -60,6 +60,36 @@
     </div>
 </c:if>
 
+<c:if test="${sessionScope.user.role == 'ADMIN' and not empty todayAppointmentsList}">
+    <div class="card shadow-sm mb-4">
+        <div class="card-header fw-bold">Today's Appointments</div>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead class="table-light">
+                <tr><th>Time</th><th>Doctor</th><th>Patient</th><th>Reason</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                <c:forEach var="a" items="${todayAppointmentsList}">
+                    <tr>
+                        <td><c:out value="${a.timeSlot}"/></td>
+                        <td><c:out value="${a.doctorName}"/> <span class="text-muted">(<c:out value="${a.specialization}"/>)</span></td>
+                        <td><c:out value="${a.patientName}"/></td>
+                        <td><c:out value="${a.reason}"/></td>
+                        <td>
+                            <c:choose>
+                                <c:when test="${a.status == 'BOOKED'}"><span class="badge text-bg-primary">BOOKED</span></c:when>
+                                <c:when test="${a.status == 'COMPLETED'}"><span class="badge text-bg-success">COMPLETED</span></c:when>
+                                <c:otherwise><span class="badge text-bg-secondary">CANCELLED</span></c:otherwise>
+                            </c:choose>
+                        </td>
+                    </tr>
+                </c:forEach>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</c:if>
+
 <%-- ============ DOCTOR / PATIENT STATS ============ --%>
 <c:if test="${sessionScope.user.role == 'DOCTOR'}">
     <div class="row g-3 mb-4">

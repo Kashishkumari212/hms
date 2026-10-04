@@ -29,6 +29,7 @@ public class DashboardServlet extends HttpServlet {
                 req.setAttribute("totalPatients", new PatientDAO().count());
                 req.setAttribute("totalAppointments", appointmentDAO.countAll());
                 req.setAttribute("todayAppointments", appointmentDAO.countToday());
+                req.setAttribute("todayAppointmentsList", appointmentDAO.findToday());
                 req.setAttribute("appointments", appointmentDAO.findAll());
             } else if ("DOCTOR".equals(user.getRole())) {
                 Doctor doctor = new DoctorDAO().findByUserId(user.getId());

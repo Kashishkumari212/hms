@@ -146,6 +146,12 @@ public class AppointmentDAO {
         return count("SELECT COUNT(*) FROM appointments WHERE patient_id = ?", patientId);
     }
 
+    /** Appointments scheduled for today, earliest slot first. */
+    public List<Appointment> findToday() throws SQLException {
+        return queryList(SELECT_WITH_NAMES
+                + "WHERE a.appointment_date = CURDATE() ORDER BY a.time_slot", -1);
+    }
+
     public int countToday() throws SQLException {
         return count("SELECT COUNT(*) FROM appointments WHERE appointment_date = CURDATE()", -1);
     }
