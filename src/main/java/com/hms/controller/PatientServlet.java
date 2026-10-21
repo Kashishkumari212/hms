@@ -96,6 +96,18 @@ public class PatientServlet extends HttpServlet {
             req.getRequestDispatcher("/WEB-INF/views/patient-form.jsp").forward(req, resp);
             return;
         }
+        if (!email.isEmpty() && !isValidEmail(email)) {
+            req.setAttribute("error", "Please enter a valid login email, or leave it blank.");
+            req.setAttribute("patient", patient);
+            req.getRequestDispatcher("/WEB-INF/views/patient-form.jsp").forward(req, resp);
+            return;
+        }
+        if (!patient.getPhone().isEmpty() && !isValidPhone(patient.getPhone())) {
+            req.setAttribute("error", "Phone number should have at least 10 digits.");
+            req.setAttribute("patient", patient);
+            req.getRequestDispatcher("/WEB-INF/views/patient-form.jsp").forward(req, resp);
+            return;
+        }
 
         if (id == 0) {
             // New patient: optionally create a PATIENT login if email+password given.
@@ -181,6 +193,17 @@ public class PatientServlet extends HttpServlet {
     }
 
     private String trim(String s) { return s == null ? "" : s.trim(); }
+
+    /** Basic check: something@something.something */
+    private boolean isValidEmail(String email) {
+        int at = email.indexOf('@');
+        return at > 0 && email.indexOf('.', at) > at + 1;
+    }
+
+    /** At least 10 digits (spaces/hyphens ignored). */
+    private boolean isValidPhone(String phone) {
+        return phone.replaceAll("[^0-9]", "").length() >= 10;
+    }
 
     private int parseInt(String s, int fallback) {
         try { return Integer.parseInt(s.trim()); } catch (Exception e) { return fallback; }

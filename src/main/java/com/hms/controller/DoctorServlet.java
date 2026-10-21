@@ -91,6 +91,18 @@ public class DoctorServlet extends HttpServlet {
             req.getRequestDispatcher("/WEB-INF/views/doctor-form.jsp").forward(req, resp);
             return;
         }
+        if (!isValidEmail(doctor.getEmail())) {
+            req.setAttribute("error", "Please enter a valid email address.");
+            req.setAttribute("doctor", doctor);
+            req.getRequestDispatcher("/WEB-INF/views/doctor-form.jsp").forward(req, resp);
+            return;
+        }
+        if (!doctor.getPhone().isEmpty() && !isValidPhone(doctor.getPhone())) {
+            req.setAttribute("error", "Phone number should have at least 10 digits.");
+            req.setAttribute("doctor", doctor);
+            req.getRequestDispatcher("/WEB-INF/views/doctor-form.jsp").forward(req, resp);
+            return;
+        }
 
         if (id == 0) {
             // New doctor: optionally create a DOCTOR login if a password was given.
@@ -178,6 +190,17 @@ public class DoctorServlet extends HttpServlet {
     }
 
     private String trim(String s) { return s == null ? "" : s.trim(); }
+
+    /** Basic check: something@something.something */
+    private boolean isValidEmail(String email) {
+        int at = email.indexOf('@');
+        return at > 0 && email.indexOf('.', at) > at + 1;
+    }
+
+    /** At least 10 digits (spaces/hyphens ignored). */
+    private boolean isValidPhone(String phone) {
+        return phone.replaceAll("[^0-9]", "").length() >= 10;
+    }
 
     private int parseInt(String s, int fallback) {
         try { return Integer.parseInt(s.trim()); } catch (Exception e) { return fallback; }
