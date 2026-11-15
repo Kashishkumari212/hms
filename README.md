@@ -153,6 +153,15 @@ Patients can also self-register from the login page (*Create an account*).
    at the DB constraint and is shown as a readable message instead of a stack trace.
 9. **Resources closed properly** — try-with-resources on every Connection/Statement/ResultSet.
 
+## Recent updates
+
+- **21 Oct 2026** — Stricter email/phone validation on the doctor and patient forms
+  (invalid emails and numbers with fewer than 10 digits are rejected with a message).
+- **4 Oct 2026** — Admin dashboard now lists **today's appointments** in time order,
+  below the summary cards.
+- **9 Sept 2026** — **Patient search** added on the patient list page: filter by patient
+  name or phone number (`/patients?search=...`).
+
 ## Troubleshooting
 
 | Symptom | Fix |
